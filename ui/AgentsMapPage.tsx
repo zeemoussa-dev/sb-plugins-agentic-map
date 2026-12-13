@@ -15,7 +15,7 @@ import { PageLoading } from '../../pluginHost/framework';
 import { EmptyState } from '../../pluginHost/framework';
 import { Icon } from '../../pluginHost/framework';
 import { fetchSections } from '../../pluginHost/framework';
-import { useAuth } from '../../pluginHost/framework';
+import { Notice, refusalText, useAuth } from '../../pluginHost/framework';
 import { layoutAgents, type ClusterMarker, type DependencyEdge } from './layoutAgents';
 import {
   agentsForViewer,
@@ -73,6 +73,7 @@ export function AgentsMapPage() {
   const [pipelineJobTrees, setPipelineJobTrees] = useState<Map<string, JobTreeEntry[]>>(new Map());
   const [pipelineRefs, setPipelineRefs] = useState<PipelineRef[]>([]);
   const [loading, setLoading] = useState(true);
+  const [unread, setUnread] = useState('');
   const [selectedAgentId, setSelectedAgentId] = useUrlSelection('agent');
   // Pipeline title label's own click target — independent of
   // selectedAgentId/selectedSectionId (a Pipeline label is never the
@@ -135,6 +136,7 @@ export function AgentsMapPage() {
         const viewer: Viewer = { userId: viewerId, isAdmin: viewerIsAdmin };
         const ownAgents = placePersonPrimaries(agentsForViewer(agentList.filter((agent) => !agent.plugin), viewer));
         const adaptedAgentList = spliceAllPipelineJobTrees(ownAgents, pipelineJobTrees);
+        setUnread('');
         const layout = layoutAgents(adaptedAgentList, sectionList, [primariesSection(viewer)]);
         setSections(layout.sections);
         setAgents(layout.mapAgents);
@@ -165,8 +167,9 @@ export function AgentsMapPage() {
         // reusing it here directly is both simpler and correct.
         setFullAgents(layout.mapAgents);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (!cancelled) {
+          setUnread(refusalText(error));
           setSections([]);
           setAgents([]);
           setFullAgents([]);
@@ -284,7 +287,12 @@ export function AgentsMapPage() {
           pipelineFocusId={selectedPipelineId}
         />
       )}
-      {!loading && !hasAgents && (
+      {!loading && unread && (
+        <Notice tone="error" action={<button type="button" className="btn btn-sm" onClick={() => { setLoading(true); refreshAgents(); }}>Try again</button>}>
+          Your agents could not be read. {unread}
+        </Notice>
+      )}
+      {!loading && !unread && !hasAgents && (
         <EmptyState
           icon="hub"
           title="No agents connected yet."

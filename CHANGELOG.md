@@ -5,6 +5,10 @@ separate repository and is never copied in here.
 
 ## [Unreleased]
 
+## 2.1.1 — 2026-12-13
+
+- fix: When your agents cannot be read the map says so, with Try again, and no longer offers to create your first agent.
+
 ## 2.1.0 — 2026-11-10
 
 Built for Plugin API 14.8 (`framework_api` 14.8.0), which requires a Guide and Help.
