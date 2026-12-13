@@ -1,5 +1,6 @@
 ---
 title: Who sees what
+plugin: Agents Map
 summary: How the map follows each agent's audience, where your own Primary appears, and what people who manage agents see about audiences and vaults.
 order: 4
 screens: [/agentic-map]

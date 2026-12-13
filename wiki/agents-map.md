@@ -1,5 +1,6 @@
 ---
 title: Agents Map
+plugin: Agents Map
 summary: What the Agents Map is for, what it shows, and where to start.
 order: 1
 screens: [/agentic-map]

@@ -1,5 +1,6 @@
 ---
 title: Reading and moving around the map
+plugin: Agents Map
 summary: Hubs, focusing a Section, paging between Sections, finding an agent, and creating agents, Pipelines and Sections.
 order: 2
 screens: [/agentic-map]

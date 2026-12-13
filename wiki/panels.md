@@ -1,5 +1,6 @@
 ---
 title: The agent and Section panels
+plugin: Agents Map
 summary: An agent's Overview, Chat, History, Settings and Schedule tabs, and a Section's Overview and Settings.
 order: 3
 screens: [/agentic-map]

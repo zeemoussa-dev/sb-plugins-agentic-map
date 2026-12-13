@@ -1,5 +1,6 @@
 ---
 title: Setup and troubleshooting
+plugin: Agents Map
 summary: Installing the Agents Map, its Home card, what it needs, and what to do when the map looks wrong.
 order: 5
 screens: [/agentic-map]
